@@ -1,0 +1,775 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: #ecdaf3;
+  font-family: Arial, sans-serif;
+  position: relative;
+  z-index: 0;
+}
+
+/* Pseudo-element to handle background image with opacity */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('bg1.png');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  background-attachment: fixed;
+  opacity: 0.45; /* adjust as needed */
+  z-index: -100;  /* keep it behind content */
+  pointer-events: none; /* let clicks pass through */
+}
+
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background-color: #6a11cb;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  z-index: 1000;
+  border-radius: 0;
+  margin: 0;
+}
+.navbar.fade-in {
+  opacity: 0;
+  animation: fadeInNav 0.8s ease forwards;
+}
+
+@keyframes fadeInNav {
+  to {
+    opacity: 1;
+  }
+}
+
+
+.login-btn,
+.logout-btn {
+  background-color: white;
+  color: #6a11cb;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 1rem;
+  transition: background-color 0.3s ease;
+}
+.login-btn:hover,
+.logout-btn:hover {
+  background-color: #ddd;
+}
+.hidden {
+  display: none;
+}
+
+.login-btn.slide-down {
+  transform: translateY(-100%);
+  animation: slideDownBtn 0.6s ease forwards;
+  animation-delay: 0;
+}
+
+@keyframes slideDownBtn {
+  to {
+    transform: translateY(0);
+  }
+}
+
+
+/* MBOX */
+.mbox {
+  position: fixed;
+  top: 50px; /* height of navbar */
+  left: 0;
+  width: 100%;
+  height: calc(30vh); /* fixed height */
+  background: linear-gradient(to bottom, #6a11cb, #8e54e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 20px 20px;
+  z-index: -100;
+  color: white;
+  overflow: hidden;
+}
+
+.mbox-text {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  
+}
+.mbox-text h1 {
+  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+
+
+.mbox-text h1 {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.mbox-text p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+
+
+/* MAIN CONTENT */
+#mainContent {
+  padding-top: calc(30vh + 50px + 2rem); /* mbox height + navbar + extra spacing */
+  
+}
+
+
+/* LOGIN FORM */
+.login-form {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -20%) scale(0.5);
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  width: 320px;
+  opacity: 1;
+  z-index: 200;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  position: relative;
+}
+.login-form.active {
+  transform: translate(-50%, -50%) scale(1);
+  top: 50%;
+  opacity: 1;
+}
+.login-form h2 {
+  margin-bottom: 1rem;
+  color: #333;
+  text-align: center;
+}
+.login-form input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.login-form input:hover {
+  border-color: #6a11cb;
+  box-shadow: 0 0 8px #6a11cbaa;
+}
+.login-form input:focus {
+  outline: none;
+  border-color: #5011a1;
+  box-shadow: 0 0 10px #5011a1cc;
+}
+.login-form button:not(.close-btn) {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  background-color: #6a11cb;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+.login-form button:not(.close-btn):hover {
+  background-color: #3f0d7a;
+  box-shadow: 0 4px 12px rgba(63, 13, 122, 0.4);
+}
+.login-form:hover {
+  box-shadow: 0 0 20px rgba(106, 17, 203, 0.4);
+  transform: translate(-50%, -50%) scale(1.02);
+}
+.close-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.7rem;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #999;
+}
+.close-btn:hover {
+  color: #7220c3;
+}
+.button-divider {
+  color: #333;
+  height: 3px;
+  width: 100%;
+  margin: 0.4rem 0;
+  background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5), transparent);
+  border-radius: 50%;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  z-index: 150;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* MONITOR SECTION */
+.monitor-section {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  text-align: center;
+}
+.monitor-section h2 {
+  margin-bottom: 1.5rem;
+  color: #6a11cb;
+  
+}
+.input-box {
+  background: white;
+  padding: 20px;
+  margin: 0 auto;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  max-width: 700px;
+}
+.input-box form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 1rem;
+}
+#websiteUrl {
+  grid-column: 1 / -1;
+}
+
+#websiteName {
+  grid-column: 1;
+}
+#pingInterval {
+  grid-column: 2;
+}
+.input-box input,
+.input-box select {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+  width: 100%;
+}
+.input-box input:focus,
+.input-box select:focus {
+  outline: none;
+  border-color: #6a11cb;
+  box-shadow: 0 0 10px #6a11cb55;
+}
+.input-box button {
+  grid-column: 1 / -1;
+  padding: 0.9rem 1.2rem;
+  background-color: #6a11cb;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.input-box button:hover {
+  background-color: #5011a1;
+}
+
+/* MONITORED SECTION */
+.monitored-section {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: rgba(0, 0, 0, 0.108);
+  border: 2px solid white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+.monitored-section h2 {
+  margin-bottom: 1rem;
+  color: #000000;
+   
+}
+.monitor-list {
+  text-align: left;
+}
+
+.monitor-card-content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.monitor-preview iframe {
+  width: 280px;
+  height: 180px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.monitor-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.monitor-card-content {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+/*status*/
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border: 1.5px solid;
+  background-color: transparent;
+  color: white;
+  position: relative;
+}
+
+/* Online Status Style */
+.status.online {
+  color: #28a745;
+  border-color: #28a745;
+}
+
+/* Offline Status Style */
+.status.offline {
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
+/* Blinking Dot */
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: blink 1s infinite;
+}
+
+/* Blinking animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.monitor-card button {
+  padding: 0.3rem 0.7rem;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  width: fit-content;
+  align-self: flex-start;
+  transition: background-color 0.3s ease;
+}
+
+
+.monitor-card button:hover {
+  background-color: #b72b38;
+}
+/*intro*/
+/* INTRO ANIMATION */
+.intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(to bottom, #6a11cb, #8e54e9);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: shrinkIntro 2.5s ease forwards;
+  border-radius: 0;
+  overflow: hidden;
+  
+}
+
+.intro-text {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%); /* Center vertically at start */
+  text-align: center;
+  color: white;
+  animation: moveIntroText 2.5s ease forwards;
+}
+@keyframes moveIntroText {
+  0% {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  100% {
+    top: 90px; /* Matches navbar height */
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes shrinkIntro {
+  0% {
+    height: 100vh;
+    border-radius: 0;
+  }
+  100% {
+    height: calc(30vh + 50px); /* 30vh mbox + 50px navbar */
+    border-radius: 0 0 20px 20px;
+  }
+}
+
+.intro-text h1 {
+  font-size: 2.5rem;
+  margin: 0;
+}
+
+.intro-text p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+}
+/*intro text*/
+/* Keyframe for drawing stroke */
+@keyframes drawText {
+  0% {
+    stroke-dashoffset: 100%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Style for animated SVG text */
+.intro-text svg {
+  width: 100%;
+  height: 150px;
+}
+
+.intro-text text {
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawText 3s ease forwards;
+  font-size: 60px;
+  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  text-anchor: middle;
+}
+
+/*othere services*/
+/* Title outside the box */
+.toolbar-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #000000;
+  margin-bottom: 1rem;
+}
+
+/* Toolbar container box */
+.toolbar {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  background: #ffffff41;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  
+}
+
+/* Toolbar icons */
+.tool-icon img {
+  width: 70px;
+  height: 70px;
+  border: 2px solid #fdfdfe;
+  border-radius: 8px;
+  padding: 5px;
+  background: white;
+  transition: transform 0.2s ease-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin: 10px;
+}
+
+
+.tool-icon img:hover {
+  transform: scale(1.1);
+}
+.toolbar-section {
+  text-align: center;
+  padding: 2rem;
+  margin-bottom: 4rem;
+}
+.tool-icon {
+  position: relative;
+  display: inline-block;
+  text-align: center;
+}
+
+.icon-label {
+  position: absolute;
+  top: 100%; /* place below the icon */
+  left: 50%;
+  transform: translateX(-50%) translateY(13px); /* adjust vertical spacing */
+  font-size: 0.8rem;
+  color: #333;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none; /* optional: allow clicks to pass through */
+  white-space: nowrap;
+  font-family: 'Segoe UI', sans-serif;  /* Custom font */
+  font-size: 0.85rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+font-weight: 600;
+}
+
+.tool-icon:hover .icon-label {
+  opacity: 1;
+  
+}
+
+/*this si contact*/
+.contact-section {
+  padding: 2rem;
+  background: linear-gradient(to bottom, #8e54e9, #b78ce2, #ecdaf3);
+  backdrop-filter: blur(5px);
+ 
+  text-align: center;
+  overflow-y: auto;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+
+.contact-section h2 {
+  font-size: 2rem;
+  color: #6a11cb;
+  margin-bottom: 1rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+
+
+.contact-form button {
+  background-color: #6a11cb;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #5011a1;
+}
+
+/*js response*/
+.toast-container {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 9999;
+}
+
+.toast {
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  min-width: 240px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  animation: fadeInToast 0.5s ease forwards, fadeOutToast 0.5s ease 3s forwards;
+}
+
+.toast.info {
+  background-color: #3498db;
+}
+
+.toast.success {
+  background-color: #28a745;
+}
+
+.toast.error {
+  background-color: #dc3545;
+}
+
+@keyframes fadeInToast {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOutToast {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+/*delete ui*/
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.3s ease;
+}
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+.modal-content h3 {
+  color: #6a11cb;
+  margin-bottom: 1rem;
+}
+.modal-content input {
+  padding: 0.7rem;
+  width: 100%;
+  margin-bottom: 1.2rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.modal-buttons .btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.modal-buttons .btn.danger {
+  background-color: #dc3545;
+  color: white;
+}
+.modal-buttons .btn.danger:hover {
+  background-color: #b72b38;
+}
+.modal-buttons .btn:hover {
+  background-color: #eee;
+}
